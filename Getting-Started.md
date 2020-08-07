@@ -1,6 +1,5 @@
-## Using Hosuto
 
-### Modules
+# Modules
 
 With Hosuto modules you can create isolated parts of your application that will all run in their own host but share global settings and a DI container. 
 As each module has it's own service provider you can register different services in each module. For example if you host a server component in one module you could configure another module to host a client of the same component. If you now distribute the application you can choose to run each module in it's own application or to run the modules in the same application. 
@@ -56,7 +55,7 @@ The module has now to be added to the modules host builder:
 
   ```
 
-### Hosted Services extensions
+# Hosted Services extensions
 
 Hosuto adds a extension method AddHostedHandler (for IServiceCollection) to register a handler that will executed as hosted service. A handler is created from the hosts DI container and contains one method Execute to run the handler. 
 Another overload of AddHostedHandler also allows to use a Func<IServiceProvider, CancellationToken, Task> delegate to set the handler code. 
