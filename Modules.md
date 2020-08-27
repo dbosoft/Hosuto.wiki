@@ -103,4 +103,17 @@ The Module has to be defined as WebModule instead of IModule. As the module is c
         public override string Name => "SampleWebModule";
         public override string Path => "/sample";
 
+        public SampleWebModule(IConfiguration configuration)
+        {
+            Configuration = configuration;
+        }
+
+        public IConfiguration Configuration { get; }
+
+        // This method gets called by the runtime. Use this method to add services to the container.
+        public void ConfigureServices(IServiceProvider serviceProvider, IServiceCollection services)
+        {
+
+
+            [...]
    ```
