@@ -75,7 +75,7 @@ or without defaults
             });
   ```
 
-**For Asp.Net Cor 2.0 and 2.1:**
+**For Asp.Net Core 2.0 and 2.1:**
 
 ```csharp
             builder.HostModule<SampleWebModule>();
@@ -120,3 +120,9 @@ The Module has to be defined as WebModule instead of IModule. As the module is c
 
             [...]
    ```
+
+## Module Names
+
+It is recommended to use the same name for module, the module assembly and the project folder of the module. For example the SampleWebModule from the code above has both a project folder name SampleWebModule (see also https://github.com/dbosoft/Hosuto/tree/master/samples/dotnetcore31).
+
+It least for web modules this a requirement as the name of the web module will set as application name of the internal Asp.Net Core host and the application name will be used to lookup assembly parts. 
