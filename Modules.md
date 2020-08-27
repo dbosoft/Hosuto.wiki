@@ -94,9 +94,13 @@ On Windows you can also use http.sys. This has the advantage that http.sys suppo
             })
   ```
 
-The Module has to be defined as WebModule instead of IModule. As the module is compatible with the AspNet.Core startup class you can rename your generated startup class to the module and inherits from WebModule: 
+The Module has to be defined as WebModule instead of IModule. As the module is compatible with the AspNet.Core startup class you can rename your generated startup class to the module name and inherits from WebModule: 
 
 ```csharp
     public class SampleWebModule : WebModule
     {
+
+        public override string Name => "SampleWebModule";
+        public override string Path => "/sample";
+
    ```
