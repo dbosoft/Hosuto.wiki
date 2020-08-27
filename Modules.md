@@ -84,7 +84,7 @@ or without defaults
             });
   ```
 
-Please note that if you host multiple web modules in one application you will have to configure each module to its own port / path. For Kestrel you should assign a individuel port for each module. 
+Please note that if you host multiple web modules in one application you will have to configure each module to its own port / path. For Kestrel you should assign a unique port to each module. 
 On Windows you can also use http.sys. This has the advantage that http.sys supports port sharing and therefore you could use the path of the module instead of a port:
 ```csharp
             .UseAspNetCore((module, webHostBuilder) =>
