@@ -1,4 +1,3 @@
-Welcome to the Hosuto wiki!
 
 ## Table of Content
 
