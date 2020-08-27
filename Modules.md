@@ -1,3 +1,4 @@
+## Getting started
 
 With Hosuto modules you can create isolated parts of your application that will all run in their own host but share global settings and a DI container. 
 As each module has it's own service provider you can register different services in each module. For example if you host a server component in one module you could configure another module to host a client of the same component. If you now distribute the application you can choose to run each module in it's own application or to run the modules in the same application. 
@@ -52,3 +53,50 @@ The module has now to be added to the modules host builder:
         }
 
   ```
+
+## Asp.Net Core
+
+Hosuto supports also hosting of Asp.Net Core WebApplications in modules. To enable the aspnetcore support you have to method `UseAspNetCore` on ModulesHostBuilder:
+
+**For Asp.NetCore 3.0 or higher:**
+
+```csharp
+            builder.UseAspNetCoreWithDefaults((module, webBuilder) =>
+            {
+            });
+  ```
+or without defaults
+
+```csharp
+            builder.UseAspNetCore((module, webBuilder) =>
+            {
+            });
+  ```
+
+**For Asp.Net Cor 2.0 and 2.1:**
+
+```csharp
+            builder.UseAspNetCore(() => WebHost.CreateDefaultBuilder(args), (module, webBuilder) =>
+            {
+            });
+  ```
+
+Please note that if you host multiple webm odules in one application you will have to configure each module to its own path. For Kestrel you should assign a individuel port for each module. 
+On Windows you can also use http.sys. This has the advantage that http.sys supports port sharing and therefore you could use the path of the module instead of a port:
+```csharp
+            .UseAspNetCore((module, webHostBuilder) =>
+            {
+               webHostBuilder.UseHttpSys(options =>
+               {
+                   options.UrlPrefixes.Add($"https://localhost:8080/{module.Path}");
+               })
+               .UseUrls($"https://localhost:8080/{module.Path}");
+            })
+  ```
+
+The Module has to be defined as WebModule instead of IModule. As the module is compatible with the AspNet.Core startup class you can rename your generated startup class to the module and inherits from WebModule: 
+
+```csharp
+    public class SampleWebModule : WebModule
+    {
+   ```
