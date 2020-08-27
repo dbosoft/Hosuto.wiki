@@ -91,9 +91,9 @@ On Windows you can also use http.sys. This has the advantage that http.sys suppo
             {
                webHostBuilder.UseHttpSys(options =>
                {
-                   options.UrlPrefixes.Add($"https://localhost:8080/{module.Path}");
+                   options.UrlPrefixes.Add($"https://localhost:8080{module.Path}");
                })
-               .UseUrls($"https://localhost:8080/{module.Path}");
+               .UseUrls($"https://localhost:8080{module.Path}");
             })
   ```
 
