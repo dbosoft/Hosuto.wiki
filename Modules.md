@@ -61,6 +61,7 @@ Hosuto supports also hosting of Asp.Net Core WebApplications in modules. To enab
 **For Asp.NetCore 3.0 or higher:**
 
 ```csharp
+            builder.HostModule<SampleWebModule>();
             builder.UseAspNetCoreWithDefaults((module, webBuilder) =>
             {
             });
@@ -68,6 +69,7 @@ Hosuto supports also hosting of Asp.Net Core WebApplications in modules. To enab
 or without defaults
 
 ```csharp
+            builder.HostModule<SampleWebModule>();
             builder.UseAspNetCore((module, webBuilder) =>
             {
             });
@@ -76,6 +78,7 @@ or without defaults
 **For Asp.Net Cor 2.0 and 2.1:**
 
 ```csharp
+            builder.HostModule<SampleWebModule>();
             builder.UseAspNetCore(() => WebHost.CreateDefaultBuilder(args), (module, webBuilder) =>
             {
             });
