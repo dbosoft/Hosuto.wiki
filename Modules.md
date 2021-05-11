@@ -237,3 +237,46 @@ In method `Configure` both containers are available:
 
 ```
 
+## SimpleInjector
+Hosuto has a optional package to enable support for Simpleinjector: [Dbosoft.Hosuto.SimpleInjector](https://www.nuget.org/packages/Dbosoft.Hosuto.SimpleInjector/)
+
+### Shared SimpleInjector Container
+With this package you can setup the shared container like this:
+
+```csharp
+
+    var container = new Container();
+
+    ModulesHost.CreateDefaultBuilder(args)
+        .UseSimpleInjector(container)
+
+```
+
+You can now access the container as IServiceProvider with the same convention as explained above. 
+
+### SimpleInjector Container for Module
+
+The default behaviour of UseSimpleInjector is to create also a additional Container for each module.
+The module container can be disabled by called UseSimpleInjector with false on second argument: `UseSimpleinjector(container,false)`
+
+This container will be automatically linked to the container build from ConfigureServices.
+
+When using the module container following additional (optional) methods will be called by convention:
+
+```csharp
+
+  // configures the module SimpleInjector container. The IServiceProvider argument is optional
+  public virtual void ConfigureContainer(IServiceProvider sharedServiceProvider, Container container)
+  {
+
+  }
+
+  // configures how the SimpleInjector container is added to the Service Collection container
+  public void AddSimpleInjector(SimpleInjectorAddOptions options)
+  {
+     // example of usage for AspNetCore
+     options.AddAspNetCore()
+            .AddControllerActivation();
+  }
+
+```
