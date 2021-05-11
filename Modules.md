@@ -151,12 +151,22 @@ Afterwards change project SDK from `Microsoft.NET.Sdk.Web` to `Microsoft.NET.Sdk
 
 This will enable automatic handling of assets for the module, so that assets are available in Development and after packageing. 
 
-## Named Modules
+### Content for AspNetCore 2.x
+
+*Deprectated for AspNetCore >= 3.x!!*
 
 You can use the interface `INamedModule` to assign a name for the module.  
 This has been added for compatibilty with ASPNetCore 2.x where it will be used to set the content root. 
 
 In that case you have to use the same name for module and the project folder of the module. For example the SampleWebModule from the code above has both a project folder name SampleWebModule (see also https://github.com/dbosoft/Hosuto/tree/master/samples/dotnetcore21).
+Also modules and applications using the modules have to be in the same project directory. 
+
+After publishing this structure of the final application files have to follow this contention:
+
+* MySuperApp
+   * MySuperAppRoot  <-- content root, typical binary folder
+   * ModuleA  <-- content of module A
+   * ModuleB  <-- content of module B
 
 ## Module Configuration
 
