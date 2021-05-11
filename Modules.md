@@ -59,7 +59,9 @@ The module has now to be added to the modules host builder:
 ## Asp.Net Core
 
 Hosuto supports also hosting of Asp.Net Core WebApplications in modules.  
-To enable the aspnetcore support you have to method `UseAspNetCore` on ModulesHostBuilder:
+To enable the aspnetcore support you first have to add the package [Dbosoft.Hosuto.Hosting.AspNetCore](https://www.nuget.org/packages/Dbosoft.Hosuto.Hosting.AspNetCore).
+
+Then call method `UseAspNetCore` on `ModulesHostBuilder`:
 
 **For Asp.NetCore 3.0 or higher:**
 
