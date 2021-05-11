@@ -89,6 +89,7 @@ or without defaults
             });
   ```
 
+### Web modules
 
 The Module has to be defined with interface `IWebModule` or as `WebModule`. As the module is compatible with the AspNet.Core startup class you can rename your generated startup class to the module name and inherits from `WebModule`: 
 
@@ -126,9 +127,10 @@ On Windows you can also use http.sys. This has the advantage that http.sys suppo
             })
   ```
 
-**Content and Razor/Blazor**
+### Content and Razor/Blazor support
 
-For a Api WebApp you can use any project type. If you would like to use Blazor, Razor or assets in you WebModule you should create it first as normal Web Application from the templates. 
+For a ApiApp based Web Module you can use any project template.  
+If you would like to use Blazor, Razor or assets in you WebModule you should create it first as normal Web Application from the templates. 
 
 Afterwards change project SDK from `Microsoft.NET.Sdk.Web` to `Microsoft.NET.Sdk.Razor` and add also the `StaticWebAssetBasePath` property as in this sample:
 
@@ -151,7 +153,7 @@ This has been added for compatibilty with ASPNetCore 2.x where it will be used t
 
 In that case you have to use the same name for module and the project folder of the module. For example the SampleWebModule from the code above has both a project folder name SampleWebModule (see also https://github.com/dbosoft/Hosuto/tree/master/samples/dotnetcore21).
 
-## Configuration
+## Module Configuration
 
 You can configure modules from the builder as in a normal single host application.    
 
