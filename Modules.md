@@ -1,7 +1,9 @@
-## Getting started
+# Getting started
 
 With Hosuto modules you can create isolated parts of your application that will all run in their own host but share global settings and a DI container. 
 As each module has it's own service provider you can register different services in each module. For example if you host a server component in one module you could configure another module to host a client of the same component. If you now distribute the application you can choose to run each module in it's own application or to run the modules in the same application. 
+
+## Usage
 
 To use modules first create a modules host in your applications main method. This host replaces the default .Net Generic Host. 
 
@@ -180,3 +182,58 @@ Individual module configuration from builder is also possible:
     })
 
 ```
+
+# Dependency Injection and DI Containers in Modules
+
+The .NET generic host and AspNetCore host have a build in DI container (available as IServiceProvider). It will be build by the ConfigureServices method and can be used in Configure method (AspNetCore) or for hosted services. 
+
+However, when it comes to complex applications having just one DI container may cause incompatibilties between different setups. For example enabling EfCore with more than one context requires a different setup as with one context.
+
+Therefore - in Hosuto - each module will have it's own DI Container. It will by build up by Hosuto automatically from a internal HostBuilder with all the configuration you have applied to ModulesHost.  
+
+To inject services from the application (where you are building the ModulesHosts) you can optionally set up a additional DI container.  
+This container will be available for all modules.
+
+## Service Collection container
+Hosuto has build-in support for using ServiceCollection as shared DI container. 
+You can enable it with the UseServiceCollection method:
+
+``` csharp
+
+    var services = new ServiceCollection()
+        .Add...
+
+    // create ModulesHosts with services, service provider will be 
+    // created automatically
+    return ModulesHost.CreateDefaultBuilder(args)
+        .UseServiceCollection(services)
+
+```
+   
+      
+
+The service provider can be used within modules by following convention:  
+If the first argument of `ConfigureServices` or `Configure` is a `IServiceProvider` than it will be the **shared** container!
+
+```csharp
+    public class SimpleModule
+    {
+        public void ConfigureServices(
+            IServiceProvider sharedServiceProvder,
+            IServiceCollection services)
+        {
+
+            [...]
+  ```
+
+In method `Configure` both containers are available:
+
+```csharp
+  public void Configure(IServiceProvider sharedServiceProvider, IApplicationBuilder app)
+  {
+    // module serviceProvider
+    app.ApplicationServices
+  }
+
+```
+
