@@ -22,11 +22,11 @@ Add a reference to the nuget package [Dbosoft.Hosuto.Hosting](https://www.nuget.
 
   ```
 
-Then you can define your modules. A module is typical placed in a sperated assembly but this is not required. 
-Modules only have to implement the IModule interface but have a convention based setup logic like the Startup class for Asp.Net Core. 
+Then you can define your modules. A module is typical placed in its own assembly but this is not required. 
+Modules have a convention based setup logic like the Startup class for Asp.Net Core.  
 
 ```csharp
-    public class SimpleModule : IModule
+    public class SimpleModule
     {
         public void ConfigureServices(
             IServiceCollection services)
@@ -56,7 +56,8 @@ The module has now to be added to the modules host builder:
 
 ## Asp.Net Core
 
-Hosuto supports also hosting of Asp.Net Core WebApplications in modules. To enable the aspnetcore support you have to method `UseAspNetCore` on ModulesHostBuilder:
+Hosuto supports also hosting of Asp.Net Core WebApplications in modules.  
+To enable the aspnetcore support you have to method `UseAspNetCore` on ModulesHostBuilder:
 
 **For Asp.NetCore 3.0 or higher:**
 
@@ -97,13 +98,12 @@ On Windows you can also use http.sys. This has the advantage that http.sys suppo
             })
   ```
 
-The Module has to be defined as WebModule instead of IModule. As the module is compatible with the AspNet.Core startup class you can rename your generated startup class to the module name and inherits from WebModule: 
+The Module has to be defined with interface `IWebModule` or as `WebModule`. As the module is compatible with the AspNet.Core startup class you can rename your generated startup class to the module name and inherits from `WebModule`: 
 
 ```csharp
     public class SampleWebModule : WebModule
     {
-
-        public override string Name => "SampleWebModule";
+        // this is optional, see sample of UseAspNetCore above for usage
         public override string Path => "/sample";
 
         public SampleWebModule(IConfiguration configuration)
@@ -121,8 +121,11 @@ The Module has to be defined as WebModule instead of IModule. As the module is c
             [...]
    ```
 
-## Module Names
+## Named Modules
 
-It is recommended to use the same name for module, the module assembly and the project folder of the module. For example the SampleWebModule from the code above has both a project folder name SampleWebModule (see also https://github.com/dbosoft/Hosuto/tree/master/samples/dotnetcore31).
+You can use the interface `INamedModule` to assign a name for the module.  
+This has been added for compatibilty with ASPNetCore 2.x where it will be used to set the content root. 
 
-At least for web modules this a requirement as the name of the web module will set as application name of the internal Asp.Net Core host and the application name will be used to lookup assembly parts. 
+In that case you have to use the same name for module and the project folder of the module. For example the SampleWebModule from the code above has both a project folder name SampleWebModule (see also https://github.com/dbosoft/Hosuto/tree/master/samples/dotnetcore21).
+
+
