@@ -91,7 +91,7 @@ or without defaults
 
 ### Web modules
 
-For AspNetCore the Module has to be declared with interface `IWebModule` or as `WebModule`. As the module is compatible with the AspNet.Core startup class you can rename your generated startup class to the module name and inherits from `WebModule`: 
+For AspNetCore the Module has to be declared with interface `IWebModule` or as `WebModule`. As the module conventions are compatible with the AspNet.Core startup class conventions you use the Startup class as module and inherits it from `WebModule` or `IWebModule`: 
 
 ```csharp
     public class SampleWebModule : WebModule
