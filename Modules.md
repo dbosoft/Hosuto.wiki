@@ -158,7 +158,8 @@ This will enable automatic handling of assets for the module, so that assets are
 You can use the interface `INamedModule` to assign a name for the module.  
 This has been added for compatibilty with ASPNetCore 2.x where it will be used to set the content root. 
 
-In that case you have to use the same name for module and the project folder of the module. For example the SampleWebModule from the code above has both a project folder name SampleWebModule (see also https://github.com/dbosoft/Hosuto/tree/master/samples/dotnetcore21).
+In that case you have to use the same name for module and the project folder of the module.  
+For example the SampleWebModule from the code above has both a project folder name SampleWebModule (see also https://github.com/dbosoft/Hosuto/tree/master/samples/dotnetcore21).
 Also modules and applications using the modules have to be in the same project directory. 
 
 After publishing this structure of the final application files have to follow this contention:
