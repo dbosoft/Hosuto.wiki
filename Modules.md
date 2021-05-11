@@ -85,18 +85,6 @@ or without defaults
             });
   ```
 
-Please note that if you host multiple web modules in one application you will have to configure each module to its own port / path. For Kestrel you should assign a unique port to each module. 
-On Windows you can also use http.sys. This has the advantage that http.sys supports port sharing and therefore you could use the path of the module instead of a port:
-```csharp
-            .UseAspNetCore((module, webHostBuilder) =>
-            {
-               webHostBuilder.UseHttpSys(options =>
-               {
-                   options.UrlPrefixes.Add($"https://localhost:8080{module.Path}");
-               })
-               .UseUrls($"https://localhost:8080{module.Path}");
-            })
-  ```
 
 The Module has to be defined with interface `IWebModule` or as `WebModule`. As the module is compatible with the AspNet.Core startup class you can rename your generated startup class to the module name and inherits from `WebModule`: 
 
@@ -120,6 +108,37 @@ The Module has to be defined with interface `IWebModule` or as `WebModule`. As t
 
             [...]
    ```
+
+Please note that if you host multiple web modules in one application you will have to configure each module to its own port / path. For Kestrel you should assign a unique port to each module. 
+On Windows you can also use http.sys. This has the advantage that http.sys supports port sharing and therefore you could use the path of the module instead of a port:
+```csharp
+            .UseAspNetCore((module, webHostBuilder) =>
+            {
+               webHostBuilder.UseHttpSys(options =>
+               {
+                   options.UrlPrefixes.Add($"https://localhost:8080{module.Path}");
+               })
+               .UseUrls($"https://localhost:8080{module.Path}");
+            })
+  ```
+
+**Content and Razor/Blazor**
+
+For a Api WebApp you can use any project type. If you would like to use Blazor, Razor or assets in you WebModule you should create it first as normal Web Application from the templates. 
+
+Afterwards change project SDK from `Microsoft.NET.Sdk.Web` to `Microsoft.NET.Sdk.Razor` and add also the `StaticWebAssetBasePath` property as in this sample:
+
+``` xml
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+    <StaticWebAssetBasePath>.modules/$(AssemblyName)</StaticWebAssetBasePath>
+
+  </PropertyGroup>
+```
+
+This will enable automatic handling of assets for the module, so that assets are available in Development and after packageing. 
 
 ## Named Modules
 
