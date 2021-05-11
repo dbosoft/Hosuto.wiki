@@ -147,4 +147,36 @@ This has been added for compatibilty with ASPNetCore 2.x where it will be used t
 
 In that case you have to use the same name for module and the project folder of the module. For example the SampleWebModule from the code above has both a project folder name SampleWebModule (see also https://github.com/dbosoft/Hosuto/tree/master/samples/dotnetcore21).
 
+## Configuration
 
+You can configure modules from the builder as in a normal single host application.    
+
+All calls of `ConfigureServices` and `ConfigureAppConfiguration` will be applied to all modules hosted in the ModulesHost.     
+This includes also the extension methods for logging and so on. 
+
+``` csharp
+     // ...    
+
+    .ConfigureAppConfiguration(config => config
+          // ...
+    ).ConfigureLogging(l=>
+    {
+        l.SetMinimumLevel(LogLevel.Trace);
+    });
+
+```
+
+Individual module configuration from builder is also possible:
+
+``` csharp
+    // ...  
+    .HostModule<MyModule>(options =>
+    {
+        options.Configure(hostBuilder =>
+            {
+                // ...
+            }
+        );
+    })
+
+```
