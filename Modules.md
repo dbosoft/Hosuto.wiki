@@ -163,7 +163,7 @@ For example the SampleWebModule from the code above has both a project folder na
 
 Also project files of modules and all applications using these modules have to be in the same project directory. 
 
-After publishing this structure of the final application files have to follow this contention:
+After publishing also the application files have to be placed by following this convention:
 
 * MySuperApp
    * MySuperAppRoot  <-- content root, typical binary folder
