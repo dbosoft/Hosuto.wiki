@@ -160,7 +160,8 @@ This has been added for compatibilty with ASPNetCore 2.x where it will be used t
 
 In that case you have to use the same name for module and the project folder of the module.  
 For example the SampleWebModule from the code above has both a project folder name 'SampleWebModule' and `Name="SampleWebModule"` (see also https://github.com/dbosoft/Hosuto/tree/master/samples/dotnetcore21).
-Also modules and applications using the modules have to be in the same project directory. 
+
+Also project files of modules and all applications using these modules have to be in the same project directory. 
 
 After publishing this structure of the final application files have to follow this contention:
 
