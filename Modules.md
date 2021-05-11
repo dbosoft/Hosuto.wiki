@@ -256,10 +256,8 @@ You can now access the container as IServiceProvider with the same convention as
 
 ### SimpleInjector Container for Module
 
-The default behaviour of UseSimpleInjector is to create also a additional Container for each module.
-The module container can be disabled by called UseSimpleInjector with false on second argument: `UseSimpleinjector(container,false)`
-
-This container will be automatically linked to the container build from ConfigureServices.
+The default behaviour of UseSimpleInjector is to create also a additional Container for each module.  
+This container will be automatically linked to the ServiceCollection based container.
 
 When using the module container following additional (optional) methods will be called by convention:
 
@@ -280,3 +278,4 @@ When using the module container following additional (optional) methods will be 
   }
 
 ```
+The module container can be disabled by called UseSimpleInjector with false on second argument: `UseSimpleinjector(container,false)`
