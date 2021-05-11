@@ -299,6 +299,6 @@ When using the module container following additional (optional) methods will be 
   }
 
 ```
-See also: [AddSimpleInjectorUsage](https://docs.simpleinjector.org/en/latest/aspnetintegration.html#cross-wiring-asp-net-and-third-party-services)
+See also: [AddSimpleInjector usage example for cross-wireing AspNetCore](https://docs.simpleinjector.org/en/latest/aspnetintegration.html#cross-wiring-asp-net-and-third-party-services)
 
 The module container can be disabled by called UseSimpleInjector with false on second argument: `UseSimpleinjector(container,false)`
