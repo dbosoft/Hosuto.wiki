@@ -96,7 +96,7 @@ For AspNetCore the Module has to be declared with interface `IWebModule` or as `
 ```csharp
     public class SampleWebModule : WebModule
     {
-        // this is optional, see sample of UseAspNetCore above for usage
+        // this is optional, see sample of UseAspNetCore with HttpSys below for usage
         public override string Path => "/sample";
 
         public SampleWebModule(IConfiguration configuration)
