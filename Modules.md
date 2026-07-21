@@ -39,6 +39,33 @@ Modules have a convention based setup logic like the Startup class for Asp.Net C
 
 The configure service method will configure the DI container of the module host. To do something useful you will typical have to register at least one HostedServices here. 
 
+### Convention or interfaces
+
+Hosuto discovers the setup methods above **by convention** (by name and parameter types), just like the classic ASP.NET Core `Startup` class. This keeps modules as plain POCOs.
+
+In addition, a module may implement **typed contract interfaces** instead of relying on the convention. This is fully opt-in and equivalent — the framework calls the interface directly when a module implements it, and otherwise falls back to the convention. Interfaces are checked at compile time and avoid reflection, which is friendlier to trimming / Native AOT.
+
+| Convention method    | Interface                       | Purpose                                        |
+| -------------------- | ------------------------------- | ---------------------------------------------- |
+| `ConfigureServices`  | `IServiceConfiguringModule`     | register services in the module container      |
+| `Configure`          | `IApplicationConfiguringModule` | configure the request middleware pipeline (web)|
+| `MapEndpoints`       | `IEndpointConfiguringModule`    | map endpoints, minimal-API style (web)         |
+| `ConfigureContainer` | `IContainerConfiguringModule`   | configure the SimpleInjector module container  |
+| `UseSimpleInjector`  | `IUseSimpleInjectorModule`      | SimpleInjector integration options             |
+| `AddSimpleInjector`  | `IAddSimpleInjectorModule`      | SimpleInjector service-collection integration  |
+
+The interface methods take the modules-host `IServiceProvider` as their first parameter — the same value the convention injects when the first parameter of a convention method is an `IServiceProvider` (see [Dependency Injection](#dependency-injection-and-di-containers-in-modules) below).
+
+```csharp
+    public class SimpleModule : IServiceConfiguringModule
+    {
+        public void ConfigureServices(IServiceProvider sharedServiceProvider, IServiceCollection services)
+        {
+            // ...
+        }
+    }
+```
+
 The module has now to be added to the modules host builder: 
 
 ```csharp
@@ -89,6 +116,23 @@ or without defaults
             });
   ```
 
+**Minimal-API host (.NET 6 or higher, opt-in):**
+
+Instead of the classic `HostBuilder` + `ConfigureWebHostDefaults` host, each web module can be hosted on a minimal-API `WebApplication`. This is additive — the module authoring model is unchanged — and is the modern host backend (and the basis for trimming / Native AOT friendliness):
+
+```csharp
+            builder.HostModule<SampleWebModule>();
+            builder.UseAspNetCoreMinimal(app =>
+            {
+                // optional: configure the WebApplicationBuilder (e.g. Kestrel/urls)
+            });
+  ```
+
+Notes:
+- Choose **one** web-host backend per modules host (`UseAspNetCore*` **or** `UseAspNetCoreMinimal`).
+- The `WebApplicationBuilder`-native hook is the `Action<WebApplicationBuilder>` above; the classic `IWebHostBuilder`-based `configure` callback / filters do not apply on this path.
+- A module's `Configure` runs as usual (deferred to request-pipeline build), after the module container has been configured.
+
 ### Web modules
 
 For AspNetCore the Module has to be declared with interface `IWebModule` or as `WebModule`. As the module conventions are compatible with the AspNet.Core startup class conventions you use the Startup class as module and inherits it from `WebModule` or `IWebModule`: 
@@ -115,6 +159,30 @@ For AspNetCore the Module has to be declared with interface `IWebModule` or as `
    ```
   
   
+#### Request pipeline and endpoints
+
+A web module configures the request pipeline in its `Configure` method (middleware, e.g. `UseStaticFiles`, `UseAuthentication`), exactly like an ASP.NET Core `Startup.Configure`.
+
+For **endpoints**, a module can map them the minimal-API way via `MapEndpoints` (convention) or the `IEndpointConfiguringModule` interface — the framework sets up routing and hands the module an `IEndpointRouteBuilder`, so you write `endpoints.MapGet(...)`, `endpoints.MapRazorPages()`, `endpoints.MapControllers()` etc. directly instead of `app.UseRouting()/app.UseEndpoints(...)`. This works the same on the classic and the minimal-API host.
+
+```csharp
+    public class SampleWebModule : WebModule, IEndpointConfiguringModule
+    {
+        public void ConfigureServices(IServiceProvider sp, IServiceCollection services)
+            => services.AddRazorPages();
+
+        // middleware
+        public void Configure(IServiceProvider sp, IApplicationBuilder app)
+            => app.UseStaticFiles();
+
+        // endpoints (minimal-API style)
+        public void MapEndpoints(IServiceProvider sp, IEndpointRouteBuilder endpoints)
+            => endpoints.MapRazorPages();
+    }
+```
+
+(You can still map endpoints inside `Configure` via `app.UseRouting()/app.UseEndpoints(...)` if you prefer.)
+
 Please note that if you host multiple web modules in one application each will use their own Http server.  
 Therefore you have to configure each module to its own port (Kestrel) / path (HttpSys).  
 
@@ -149,7 +217,7 @@ Afterwards change project SDK from `Microsoft.NET.Sdk.Web` to `Microsoft.NET.Sdk
   </PropertyGroup>
 ```
 
-This will enable automatic handling of assets for the module, so that assets are available in Development and after packageing. 
+This will enable automatic handling of assets for the module, so that assets are available both in development (`dotnet run`) and in published output. Module static web assets are served by the module's own host on both the classic and the minimal-API (`UseAspNetCoreMinimal`) backend — each module serves only its own assets. 
 
 ### Content for AspNetCore 2.x
 
@@ -202,6 +270,13 @@ Individual module configuration from builder is also possible:
         );
     })
 
+```
+
+Since a module's container (SimpleInjector) is configured *after* the module host is built, you may need to control the built-in service provider validation — since .NET 9 the ASP.NET Core host enables `ValidateOnBuild`/`ValidateScopes` in the Development environment, which can fail on services whose dependencies live in the module container. Use `ValidateServiceProvider` to override it per module:
+
+``` csharp
+    .HostModule<MyModule>(options =>
+        options.ValidateServiceProvider(validateScopes: true, validateOnBuild: false))
 ```
 
 # Dependency Injection and DI Containers in Modules
